@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { statusLabel, repo, type Project } from '#lib/data/projects.js';
+	import { statusLabel, href, type Project } from '#lib/data/projects.js';
 	import { events } from '#lib/data/events.js';
 
 	let { p, big = false }: { p: Project; big?: boolean } = $props();
-	const url = $derived(repo(p));
+	const url = $derived(href(p));
 	// where it's been: events it lists, and events that list it
 	const been = $derived(events.filter((e) => p.events?.includes(e.slug) || e.projects?.includes(p.slug)));
 </script>

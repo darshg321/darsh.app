@@ -36,6 +36,10 @@ export interface Project {
 	/** file in src/lib/content/journals, and the repo its relative images live in */
 	journal?: { file: string; repo: string };
 	writeup?: string;
+	/** a page on this site (e.g. '/countless'); the card links here instead of the repo */
+	page?: string;
+	/** credit for a cover that isn't mine */
+	coverCredit?: { text: string; url: string };
 }
 
 export const statusLabel: Record<Status, string> = {
@@ -90,6 +94,27 @@ i brought the board to Off-Script so people could see it up close. it's certifie
 			src: '/video/icey-life.mp4',
 			caption: "conway's game of life on Icey: 128 cells computed every clock"
 		}
+	},
+	{
+		slug: 'countless',
+		title: 'Countless',
+		tagline: 'a chip to read handwritten numbers fast',
+		when: 'Dec 2026 – now',
+		year: 2026,
+		kind: 'hardware',
+		status: 'ongoing',
+		mask: 'black',
+		cover: '/img/p/countless/die.webp',
+		coverCredit: {
+			text: 'a Tiny Tapeout 4 die, photo by Zeptobars (CC BY 3.0)',
+			url: 'https://commons.wikimedia.org/wiki/File:Mpw4-top-HD.jpg'
+		},
+		photo: true,
+		stack: ['Verilog', 'Tiny Tapeout', 'Python'],
+		page: '/countless',
+		links: [gh('darshg321/countless')],
+		body: `a Tiny Tapeout design that reads handwritten digits. pixels go in a column at a time, and out come its best guess, its second best, and how confident it is.`,
+		gallery: [{ src: '/img/p/countless/die.webp', alt: 'a Tiny Tapeout chip under a microscope' }]
 	},
 	{
 		slug: 'dayoneof',
@@ -786,6 +811,8 @@ export const early = [
 ];
 
 export const bySlug = (slug: string) => projects.find((p) => p.slug === slug);
-// there are no project pages: a project links straight to its repo (the first GitHub link)
+// a project links to its own page if it has one (like /countless), otherwise straight to its repo
+export const href = (p: Project) => p.page ?? repo(p);
+// the first GitHub link
 export const repo = (p: Project) => p.links.find((l) => l.url.startsWith('https://github.com/'))?.url;
 export const repoOf = (slug: string) => repo(bySlug(slug)!);

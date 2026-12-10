@@ -28,3 +28,42 @@ export function journal(src: string, repo: string) {
 	// the Blueprint export starts with an HTML comment and some journals have raw <img> tags
 	return m.parse(src.replace(/<!--[\s\S]*?-->/g, ''), { async: false }) as string;
 }
+
+const slugify = (s: string) =>
+	s.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** a writeup: like a journal, but `##` headings get ids and come back as a contents list */
+export function writeup(src: string, repo: string) {
+	const toc: { id: string; text: string }[] = [];
+	const used = new Set<string>();
+	const raw = `https://raw.githubusercontent.com/${repo}/HEAD/`;
+	const m = new Marked({
+		gfm: true,
+		walkTokens(token) {
+			if ((token.type === 'image' || token.type === 'link') && !/^(https?:|mailto:|#|\/)/.test(token.href)) {
+				token.href = raw + token.href.replace(/^\.\//, '');
+			}
+		},
+		renderer: {
+			heading({ tokens, depth, text }) {
+				const inner = this.parser.parseInline(tokens);
+				let id = slugify(text) || 'section';
+				for (let n = 2; used.has(id); n++) id = `${slugify(text)}-${n}`;
+				used.add(id);
+				if (depth === 2) toc.push({ id, text: inner.replace(/<[^>]+>/g, '') });
+				return `<h${depth} id="${id}">${inner}</h${depth}>`;
+			},
+			image({ href, text, title }) {
+				const img = `<img src="${href}" alt="${text.replace(/"/g, '&quot;')}" loading="lazy" decoding="async">`;
+				// ![alt](src "caption") becomes a captioned figure
+				return title ? `<figure>${img}<figcaption>${title}</figcaption></figure>` : img;
+			},
+			link({ href, tokens }) {
+				const ext = /^https?:/.test(href) ? ' target="_blank" rel="noreferrer"' : '';
+				return `<a href="${href}"${ext}>${this.parser.parseInline(tokens)}</a>`;
+			}
+		}
+	});
+	const html = m.parse(src.replace(/<!--[\s\S]*?-->/g, ''), { async: false }) as string;
+	return { html, toc };
+}

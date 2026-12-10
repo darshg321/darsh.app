@@ -21,8 +21,13 @@ npm run check     # types
 | the board look | `src/app.css` |
 
 Pages: `/` home, `/projects` (filterable grid), `/events` (themed cards), `/about`.
-There are no project or event pages: a project card links to the project's GitHub repo (its first GitHub link) and
-lists the events it went to, and an event card links to the event's own site (its `url`).
+A project card links to the project's GitHub repo (its first GitHub link) and lists the events it went to; an event
+card links to the event's own site (its `url`).
+
+A project can have its own writeup page instead: set `page: '/<slug>'` on it, write the body as plain markdown in
+`src/lib/content/writeups/<slug>.md`, and add `src/routes/<slug>/+page.svelte` (copy `src/routes/countless/`). The
+header (title, status, stack, links, cover) comes from `projects.ts`; `##` headings become the contents list, and
+`![alt](src "caption")` makes a captioned figure. `/countless` is the first one.
 
 ## Images
 

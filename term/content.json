@@ -37,6 +37,33 @@
 			"body": "Icey is an FPGA board the size of an Arduino Uno, built around the iCE40UP5K. it has a VGA port for display out, USB host for keyboards, USB-C programming over JTAG or UART, QSPI flash, a microSD slot, broken-out headers, LEDs and buttons. PCBWay fabbed and assembled it.\n\nthe board is half of it. the other half is **Learn FPGAs with Icey**, a course that runs the real open-source toolchain in your browser: Yosys compiled to WebAssembly synthesises your Verilog, then the exact gates get simulated on a virtual board with LEDs, switches, a 7-segment display, a serial terminal and a VGA monitor. hit \"build for Icey\" and it places and routes for the real chip and flashes it over WebUSB. 25 lessons go from lighting an LED to building your own CPU and an Apple I running the Woz Monitor.\n\nthere's also a 14-session **make a chip** track that ends with a VGA graphics chip laid out in GF180 for Hack Club's shared #asic tapeout. that's what i'm working on right now: my own design for the shared chip. it hasn't been on Icey yet; that's the next step before it goes to the fab.\n\ni brought the board to Off-Script so people could see it up close. it's certified open source hardware by OSHWA."
 		},
 		{
+			"slug": "countless",
+			"title": "Countless",
+			"tagline": "a chip to read handwritten numbers fast",
+			"when": "Dec 2026 – now",
+			"year": 2026,
+			"kind": "hardware",
+			"status": "ongoing",
+			"statusLabel": "working on it now",
+			"mask": "black",
+			"stack": [
+				"Verilog",
+				"Tiny Tapeout",
+				"Python"
+			],
+			"with": [],
+			"events": [],
+			"award": "",
+			"repo": "https://github.com/darshg321/countless",
+			"links": [
+				{
+					"label": "github",
+					"url": "https://github.com/darshg321/countless"
+				}
+			],
+			"body": "a Tiny Tapeout design that reads handwritten digits. pixels go in a column at a time, and out come its best guess, its second best, and how confident it is."
+		},
+		{
 			"slug": "dayoneof",
 			"title": "Dayoneof",
 			"tagline": "a Hack Club program: post a short video every day for a month",

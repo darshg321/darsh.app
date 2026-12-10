@@ -6,7 +6,7 @@
 	import { contact } from '#lib/data/about.js';
 	import { themeFonts } from '#lib/fonts.js';
 
-	const featured = ['icey', 'ultisense', 'arcadetris'].map((s) => bySlug(s)!);
+	const featured = ['icey', 'countless', 'ultisense'].map((s) => bySlug(s)!);
 	const ran = events.filter((e) => e.kind === 'ran');
 	const recent = [
 		{ slug: 'icey', note: 'an FPGA board, a course, and now a chip', lang: 'Verilog' },
