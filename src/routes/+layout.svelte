@@ -2,9 +2,18 @@
 	import '../app.css';
 	import '#lib/styles/themes.css';
 	import { page } from '$app/state';
+	import { onMount } from 'svelte';
+	import { inject } from '@vercel/analytics';
+	import { injectSpeedInsights } from '@vercel/speed-insights';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	// Vercel Web Analytics + Speed Insights (both enabled on the Vercel project)
+	onMount(() => {
+		inject({ mode: import.meta.env.DEV ? 'development' : 'production' });
+		injectSpeedInsights();
+	});
 
 	const nav = [
 		{ href: '/', label: 'home' },

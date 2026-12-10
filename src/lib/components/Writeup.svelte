@@ -18,6 +18,18 @@
 <svelte:head>
 	<title>{p.title} · darsh.app</title>
 	<meta name="description" content={p.tagline} />
+	<meta property="og:type" content="article" />
+	<meta property="og:site_name" content="darsh.app" />
+	<meta property="og:title" content={p.title} />
+	<meta property="og:description" content={p.tagline} />
+	{#if p.page}<meta property="og:url" content="https://www.darsh.app{p.page}" />{/if}
+	{#if p.og}
+		<meta property="og:image" content="https://www.darsh.app{p.og}" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content="https://www.darsh.app{p.og}" />
+	{/if}
 </svelte:head>
 
 <div class="col"><a class="sky-link back" href="/projects">← projects</a></div>
@@ -48,7 +60,7 @@
 		</div>
 	</div>
 	<div class="cast cover-wrap">
-		<figure class="board white cover">
+		<figure class="cover" class:board={p.photo} class:white={p.photo} class:cut={!p.photo}>
 			<img src={p.cover} alt={p.gallery[0]?.alt ?? ''} />
 		</figure>
 	</div>
@@ -100,6 +112,9 @@
 	/* the cover sits on a white board like a print, slightly turned */
 	.cover { padding: 28px; rotate: 1.5deg; }
 	.cover img { width: 100%; border-radius: 3px; }
+	/* a cut-out board floats on the sky by itself, no print behind it */
+	.cover.cut { padding: 0; margin: 0; }
+	.cover.cut img { border-radius: 0; }
 
 	/* the writeup: one wide column, centred */
 	.read { max-width: 1040px; margin: 0 auto; }

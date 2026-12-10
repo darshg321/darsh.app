@@ -22,6 +22,7 @@ type Project struct {
 	Events      []string `json:"events"`
 	Award       string   `json:"award"`
 	Repo        string   `json:"repo"`
+	Page        string   `json:"page"`
 	Links       []Link   `json:"links"`
 	Body        string   `json:"body"`
 }

@@ -6,6 +6,7 @@ import { createServer } from 'vite';
 
 // the landing page's backdrop, drawn in ASCII
 const images = ['/img/sky.jpg'];
+const site = 'https://www.darsh.app';
 
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 try {
@@ -30,7 +31,9 @@ try {
 			events: events.filter((e) => p.events?.includes(e.slug) || e.projects?.includes(p.slug)).map((e) => e.slug),
 			award: p.award ?? '',
 			repo: repo(p) ?? '',
-			links: p.links,
+			// a writeup page on the site (like /icey), and links as full URLs, since a terminal has no site to be relative to
+			page: p.page ? site + p.page : '',
+			links: p.links.map((l) => ({ ...l, url: l.url.startsWith('/') ? site + l.url : l.url })),
 			body: p.body
 		})),
 		events: events.map((e) => ({

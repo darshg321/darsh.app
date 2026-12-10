@@ -24,10 +24,19 @@
 			],
 			"award": "OSHWA certified open source hardware (CA000078)",
 			"repo": "https://github.com/darshg321/Icey",
+			"page": "https://www.darsh.app/icey",
 			"links": [
 				{
 					"label": "github",
 					"url": "https://github.com/darshg321/Icey"
+				},
+				{
+					"label": "icey.darsh.app",
+					"url": "https://icey.darsh.app"
+				},
+				{
+					"label": "video",
+					"url": "https://www.instagram.com/p/DgY_1i1M7AF/"
 				},
 				{
 					"label": "OSHWA certificate",
@@ -45,7 +54,7 @@
 			"kind": "hardware",
 			"status": "ongoing",
 			"statusLabel": "working on it now",
-			"mask": "black",
+			"mask": "blue",
 			"stack": [
 				"Verilog",
 				"Tiny Tapeout",
@@ -55,6 +64,7 @@
 			"events": [],
 			"award": "",
 			"repo": "https://github.com/darshg321/countless",
+			"page": "https://www.darsh.app/countless",
 			"links": [
 				{
 					"label": "github",
@@ -62,7 +72,7 @@
 				},
 				{
 					"label": "datasheet",
-					"url": "/files/countless/datasheet.pdf"
+					"url": "https://www.darsh.app/files/countless/datasheet.pdf"
 				},
 				{
 					"label": "3D layout",
@@ -97,6 +107,7 @@
 			],
 			"award": "",
 			"repo": "https://github.com/hackclub/dayoneof",
+			"page": "",
 			"links": [
 				{
 					"label": "dayoneof.hackclub.com",
@@ -134,6 +145,7 @@
 			],
 			"award": "",
 			"repo": "https://github.com/FraserHacks/FraserHacks2027",
+			"page": "",
 			"links": [
 				{
 					"label": "fraserhacks.dev",
@@ -181,6 +193,7 @@
 			],
 			"award": "",
 			"repo": "https://github.com/darshg321/Ultisense",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -215,6 +228,7 @@
 			],
 			"award": "2nd place at Horizons Polaris",
 			"repo": "https://github.com/flyingf15h/bing-bang-dream-adventure",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -245,6 +259,7 @@
 			],
 			"award": "",
 			"repo": "https://github.com/darshg321/Minicopter",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -275,6 +290,7 @@
 			],
 			"award": "",
 			"repo": "https://github.com/darshg321/arcadetris",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -304,6 +320,7 @@
 			"events": [],
 			"award": "",
 			"repo": "https://github.com/darshg321/Steady",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -336,6 +353,7 @@
 			"events": [],
 			"award": "",
 			"repo": "https://github.com/darshg321/Spotiplay",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -363,6 +381,7 @@
 			"events": [],
 			"award": "",
 			"repo": "https://github.com/darshg321/EasyRP2040",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -390,6 +409,7 @@
 			"events": [],
 			"award": "",
 			"repo": "https://github.com/darshg321/Fume-Extractor",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -418,6 +438,7 @@
 			"events": [],
 			"award": "",
 			"repo": "https://github.com/darshg321/Boreas",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -447,6 +468,7 @@
 			"events": [],
 			"award": "",
 			"repo": "https://github.com/darshg321/Mini-Air",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -477,6 +499,7 @@
 			],
 			"award": "3rd in the Hackaday Supercon 2025 costume contest",
 			"repo": "https://github.com/darshg321/TopArm",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -506,6 +529,7 @@
 			],
 			"award": "",
 			"repo": "https://github.com/darshg321/aura-generator",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -535,6 +559,7 @@
 			],
 			"award": "",
 			"repo": "https://github.com/FraserHacks/csclub",
+			"page": "",
 			"links": [
 				{
 					"label": "cs.fraserhacks.dev",
@@ -566,6 +591,7 @@
 			"events": [],
 			"award": "",
 			"repo": "https://github.com/darshg321/Productite",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -601,6 +627,7 @@
 			],
 			"award": "funniest project at Fallout",
 			"repo": "https://github.com/penguinissus/jollynator",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -630,6 +657,7 @@
 			],
 			"award": "",
 			"repo": "https://github.com/darshg321/Keychain-tris",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -658,6 +686,7 @@
 			],
 			"award": "",
 			"repo": "https://github.com/darshg321/fallout-badge",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -688,6 +717,7 @@
 			],
 			"award": "",
 			"repo": "https://github.com/darshg321/FancyBoard",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -717,6 +747,7 @@
 			],
 			"award": "",
 			"repo": "https://github.com/darshg321/darshs-hackpad",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -744,6 +775,7 @@
 			"events": [],
 			"award": "",
 			"repo": "https://github.com/darshg321/Crane-Advantage",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -772,6 +804,7 @@
 			"events": [],
 			"award": "",
 			"repo": "https://github.com/darshg321/Deadline",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -802,6 +835,7 @@
 			"events": [],
 			"award": "top 3% of 3,600+ teams worldwide",
 			"repo": "",
+			"page": "",
 			"links": [],
 			"body": "a team robot, so the credit goes to all of 1325. my part was controls: i programmed the elevator and claw with closed-loop PID, and the Limelight pipeline that finds game pieces. Mushu ranked #13 of 130 in Ontario, and the team finished the season in the top 3% worldwide. more about the team on the [about page](/about#frc)."
 		},
@@ -827,6 +861,7 @@
 			],
 			"award": "",
 			"repo": "https://github.com/James-Lian/GuessrGo",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -857,6 +892,7 @@
 			],
 			"award": "",
 			"repo": "https://github.com/JasonChou0105/DiaryMuse",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -884,6 +920,7 @@
 			"events": [],
 			"award": "",
 			"repo": "https://github.com/darshg321/bench",
+			"page": "",
 			"links": [
 				{
 					"label": "hardwarebench.vercel.app",
@@ -917,6 +954,7 @@
 			"events": [],
 			"award": "",
 			"repo": "https://github.com/flyingf15h/submerge",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -943,6 +981,7 @@
 			"events": [],
 			"award": "",
 			"repo": "https://github.com/darshg321/Win-Convert",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -970,6 +1009,7 @@
 			"events": [],
 			"award": "",
 			"repo": "https://github.com/darshg321/claudle",
+			"page": "",
 			"links": [
 				{
 					"label": "github",
@@ -997,6 +1037,7 @@
 			"events": [],
 			"award": "",
 			"repo": "https://github.com/darshg321/Face-Recognizer",
+			"page": "",
 			"links": [
 				{
 					"label": "github",

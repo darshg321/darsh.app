@@ -38,6 +38,8 @@ export interface Project {
 	writeup?: string;
 	/** a page on this site (e.g. '/countless'); the card links here instead of the repo */
 	page?: string;
+	/** 1200x630 jpg/png for link previews (Slack, Discord…); webp won't unfurl */
+	og?: string;
 }
 
 export const statusLabel: Record<Status, string> = {
@@ -64,11 +66,15 @@ export const projects: Project[] = [
 		status: 'ongoing',
 		mask: 'green',
 		cover: '/img/cut/icey.webp',
+		og: '/img/p/icey/og.jpg',
+		page: '/icey',
 		stack: ['iCE40UP5K', 'Verilog', 'KiCad', 'Yosys', 'nextpnr', 'JavaScript'],
 		events: ['offscript'],
 		award: 'OSHWA certified open source hardware (CA000078)',
 		links: [
 			gh('darshg321/Icey'),
+			{ label: 'icey.darsh.app', url: 'https://icey.darsh.app' },
+			{ label: 'video', url: 'https://www.instagram.com/p/DgY_1i1M7AF/' },
 			{ label: 'OSHWA certificate', url: 'https://certification.oshwa.org/ca000078.html' }
 		],
 		body: `Icey is an FPGA board the size of an Arduino Uno, built around the iCE40UP5K. it has a VGA port for display out, USB host for keyboards, USB-C programming over JTAG or UART, QSPI flash, a microSD slot, broken-out headers, LEDs and buttons. PCBWay fabbed and assembled it.
@@ -102,6 +108,7 @@ i brought the board to Off-Script so people could see it up close. it's certifie
 		status: 'ongoing',
 		mask: 'blue',
 		cover: '/img/p/countless/tile.webp',
+		og: '/img/p/countless/og.jpg',
 		photo: true,
 		stack: ['Verilog', 'Tiny Tapeout', 'Python'],
 		page: '/countless',

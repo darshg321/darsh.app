@@ -368,13 +368,18 @@ func (d *doc) project(p *Project) {
 	for _, para := range strings.Split(p.Body, "\n\n") {
 		d.para(markdown(para, mc, mc))
 	}
-	if len(p.Links) > 0 {
+	links := p.Links
+	if p.Page != "" {
+		// the full writeup, with its photos and videos, lives on the site
+		links = append([]Link{{Label: "writeup", URL: p.Page}}, links...)
+	}
+	if len(links) > 0 {
 		d.h2("links")
 		pad := 0
-		for _, lk := range p.Links {
+		for _, lk := range links {
 			pad = max(pad, width(lk.Label))
 		}
-		for _, lk := range p.Links {
+		for _, lk := range links {
 			d.link(lk.Label, lk.URL, lk.URL, pad+3)
 		}
 	}

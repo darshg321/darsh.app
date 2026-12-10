@@ -16,9 +16,9 @@ type status struct {
 }
 
 var statuses = []status{
-	{"on the bench", "a chip for hack club's tapeout", maskText["green"]},
 	{"running", "dayoneof, with hack club", eventAccent["dayoneof"]},
-	{"just finished", "bing bang dream adventure", maskText["purple"]},
+	{"coming up", "fraserhacks 2027", eventAccent["fraserhacks"]},
+	{"just finished", "countless, a chip that reads digits", maskText["blue"]},
 }
 
 var toronto, _ = time.LoadLocation("America/Toronto")
