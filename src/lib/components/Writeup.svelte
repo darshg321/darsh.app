@@ -2,13 +2,16 @@
 	import { statusLabel, repo, type Project } from '#lib/data/projects.js';
 	import { events } from '#lib/data/events.js';
 	import { writeup } from '#lib/md.js';
+	import type { Component } from 'svelte';
 
 	// a project's own page: its card details up top, then the writeup (plain markdown) on a board.
 	// relative image paths load from the repo; absolute ones (/img/...) load from static/.
-	let { p, src }: { p: Project; src: string } = $props();
+	// figures: components the markdown can place with a line that's just {{name}}
+	// ref: the commit code blocks link to, so line numbers stay right
+	let { p, src, figures = {}, ref = 'HEAD' }: { p: Project; src: string; figures?: Record<string, Component>; ref?: string } = $props();
 
 	const gh = $derived(repo(p));
-	const doc = $derived(writeup(src, gh?.replace('https://github.com/', '') ?? ''));
+	const doc = $derived(writeup(src, gh?.replace('https://github.com/', '') ?? '', ref));
 	const been = $derived(events.filter((e) => p.events?.includes(e.slug) || e.projects?.includes(p.slug)));
 </script>
 
@@ -17,9 +20,9 @@
 	<meta name="description" content={p.tagline} />
 </svelte:head>
 
-<a class="sky-link back" href="/projects">← projects</a>
+<div class="col"><a class="sky-link back" href="/projects">← projects</a></div>
 
-<section class="hero">
+<section class="hero col">
 	<div class="intro">
 		<h1 class="page-title">{p.title}</h1>
 		<p class="on-sky tagline">{p.tagline}</p>
@@ -47,44 +50,46 @@
 	<div class="cast cover-wrap">
 		<figure class="board white cover">
 			<img src={p.cover} alt={p.gallery[0]?.alt ?? ''} />
-			{#if p.coverCredit}
-				<figcaption class="silk"><a href={p.coverCredit.url}>{p.coverCredit.text}</a></figcaption>
-			{/if}
 		</figure>
 	</div>
 </section>
 
-<section class="read" class:has-toc={doc.toc.length > 1}>
-	{#if doc.toc.length > 1}
-		<nav class="toc" aria-label="contents">
-			<p class="silk">contents</p>
-			<ol>{#each doc.toc as h}<li><a href="#{h.id}">{h.text}</a></li>{/each}</ol>
-		</nav>
-	{/if}
+<section class="read">
 	<div class="cast">
-		<article class="board {p.mask} writeup prose">
-			{#if doc.html.trim()}
-				{@html doc.html}
-			{:else}
+		<article class="board {p.mask} writeup">
+			{#if doc.empty}
 				<p class="silk empty">writeup coming soon</p>
+			{:else}
+				{#each doc.parts as part, i}
+					{#if i % 2 === 0}
+						{#if part.trim()}<div class="md prose">{@html part}</div>{/if}
+					{:else if figures[part]}
+						{@const Fig = figures[part]}
+						<Fig />
+					{:else}
+						<p class="todo">missing figure: {part}</p>
+					{/if}
+				{/each}
 			{/if}
 		</article>
 	</div>
 </section>
 
 <style>
+	/* everything lines up on the writeup's centred column */
+	.col { max-width: 1040px; margin-left: auto; margin-right: auto; }
 	.back { display: inline-block; margin-bottom: 18px; }
 
 	.hero {
 		display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px;
-		align-items: center; margin-bottom: 64px;
+		align-items: center; margin-bottom: 56px;
 	}
 	.tagline { display: inline-block; font-size: 20px; margin-bottom: 22px; }
 	.facts { padding: 28px 30px 24px; display: grid; gap: 14px; }
 	.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 	.award { color: var(--gold); }
 	.yellow .award, .white .award { color: #7a5300; }
-	.been a, .cover a { color: inherit; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+	.been a { color: inherit; text-decoration-color: var(--gold); text-underline-offset: 3px; }
 	.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
 	.btn {
 		font: 700 14px var(--mono); text-decoration: none; padding: 8px 14px; border-radius: 4px;
@@ -93,46 +98,72 @@
 	.btn:hover { background: var(--yellow); }
 
 	/* the cover sits on a white board like a print, slightly turned */
-	.cover { padding: 30px 28px 16px; rotate: 1.5deg; }
+	.cover { padding: 28px; rotate: 1.5deg; }
 	.cover img { width: 100%; border-radius: 3px; }
-	.cover figcaption { display: block; margin-top: 10px; text-align: center; opacity: 0.75; }
 
-	/* the writeup: one readable column, contents on the left on wide screens */
-	.read { display: grid; grid-template-columns: minmax(0, 860px); justify-content: center; gap: 32px; align-items: start; }
-	.read.has-toc { grid-template-columns: 200px minmax(0, 860px); }
-	.toc {
-		position: sticky; top: 24px; color: #fff; text-shadow: var(--sky-text);
-		background: rgba(10, 32, 64, 0.35); padding: 14px 16px; border-radius: 4px;
-	}
-	.toc p { margin-bottom: 8px; opacity: 0.8; }
-	.toc ol { list-style: none; display: grid; gap: 6px; font: 600 14px/1.3 var(--mono); }
-	.toc a { text-decoration: none; }
-	.toc a:hover { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; }
-
-	.writeup { padding: 44px 52px 48px; font-size: 18px; line-height: 1.7; }
-	.writeup :global(> :first-child) { margin-top: 0; }
-	.writeup :global(h2) {
-		font-size: 22px; margin-top: 40px; padding-bottom: 8px; scroll-margin-top: 24px;
+	/* the writeup: one wide column, centred */
+	.read { max-width: 1040px; margin: 0 auto; }
+	.writeup { padding: 52px 64px 56px; font-size: 18px; line-height: 1.7; }
+	.md:first-child :global(> :first-child) { margin-top: 0; }
+	.md :global(h2) {
+		font-size: 22px; margin-top: 44px; padding-bottom: 8px; scroll-margin-top: 24px;
 		border-bottom: 1.5px dashed color-mix(in srgb, currentColor 35%, transparent);
 	}
-	.writeup :global(h3) { font-size: 18px; margin-top: 28px; scroll-margin-top: 24px; }
-	.writeup :global(p), .writeup :global(li) { max-width: 70ch; }
-	.writeup :global(img) { display: block; margin: 18px auto; max-height: 560px; border-radius: 4px; box-shadow: -4px 5px 0 rgba(0, 0, 0, 0.3); }
-	.writeup :global(figure) { margin: 22px 0; }
-	.writeup :global(figure img) { margin-bottom: 8px; }
-	.writeup :global(figcaption) { text-align: center; font: 500 13px var(--mono); opacity: 0.75; }
-	.writeup :global(blockquote) { border-left: 3px solid var(--gold); padding-left: 16px; opacity: 0.9; }
-	.writeup :global(code) { font-size: 15px; }
+	.md :global(h3) { font-size: 18px; margin-top: 28px; scroll-margin-top: 24px; }
+	.md :global(p), .md :global(li) { max-width: 78ch; }
+	.md :global(img) { display: block; margin: 18px auto; max-height: 560px; border-radius: 4px; box-shadow: -4px 5px 0 rgba(0, 0, 0, 0.3); }
+	.md :global(figure) { margin: 22px 0; }
+	.md :global(figure img) { margin-bottom: 8px; }
+	.md :global(figcaption) { text-align: center; font: 500 13px var(--mono); opacity: 0.75; }
+	.md :global(blockquote) { border-left: 3px solid var(--gold); padding-left: 16px; opacity: 0.9; }
+	.md :global(code) { font-size: 15px; }
+	/* the opening line reads as a lede */
+	.md:first-child :global(> p:first-child) { font-size: 21px; line-height: 1.5; font-weight: 600; max-width: 60ch; }
+
+	/* short snippets from the repo between sentences: the code, its line numbers, and the file it's from */
+	.md :global(.code) {
+		position: relative; margin: 4px 0 20px; border-radius: 5px; max-width: 78ch;
+		background: #0d0f12; border: 1.5px solid color-mix(in srgb, currentColor 14%, transparent);
+	}
+	.md :global(.code-head) {
+		display: flex; justify-content: flex-end; gap: 10px; padding: 5px 12px 0;
+		font: 500 11px var(--mono); opacity: 0.6;
+	}
+	.md :global(.code-lang) { display: none; }
+	.md :global(.code-head a) { color: inherit; text-decoration: none; }
+	.md :global(.code-head a:hover) { text-decoration: underline; text-decoration-color: var(--gold); }
+	.md :global(.code:hover .code-head) { opacity: 1; }
+	.md :global(.code-body) { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+	.md :global(.code pre) { margin: 0; padding: 4px 14px 10px; background: none; border-radius: 0; font: 13.5px/1.6 var(--mono); overflow-x: auto; }
+	.md :global(.code pre code) { font: inherit; background: none; padding: 0; }
+	.md :global(.code .gutter) { overflow: visible; padding-right: 8px; text-align: right; user-select: none; opacity: 0.3; }
+	.md :global(.hljs-keyword), .md :global(.hljs-built_in), .md :global(.hljs-type) { color: #efc419; }
+	.md :global(.hljs-number) { color: #ff9e64; }
+	.md :global(.hljs-string) { color: #46e07c; }
+	.md :global(.hljs-comment) { color: #8a94a6; font-style: italic; }
+	.md :global(.hljs-title), .md :global(.hljs-title.function_) { color: #7cb7ff; }
+	.md :global(.hljs-meta), .md :global(.hljs-attr), .md :global(.hljs-variable) { color: #d6a542; }
+	.md :global(.hljs-literal) { color: #f0645a; }
+	/* placeholders: a paragraph starting with TODO */
+	.writeup :global(p.todo) {
+		position: relative; margin: 14px 0; padding: 12px 16px 12px 70px; border-radius: 4px;
+		border: 1.5px dashed color-mix(in srgb, var(--gold) 70%, transparent);
+		background: color-mix(in srgb, var(--gold) 7%, transparent);
+		font: 500 14px/1.5 var(--mono); opacity: 0.85; max-width: none;
+	}
+	.writeup :global(p.todo::before) {
+		content: 'TODO'; position: absolute; left: 14px; top: 12px;
+		font: 700 11px/1.9 var(--mono); padding: 0 6px; border-radius: 3px; background: var(--gold); color: var(--black);
+	}
 	.empty { opacity: 0.6; text-align: center; }
 
 	@media (max-width: 980px) {
 		.hero { grid-template-columns: 1fr; gap: 36px; }
 		.cover-wrap { max-width: 560px; }
-		.read.has-toc { grid-template-columns: minmax(0, 1fr); }
-		.toc { position: static; }
 	}
 	@media (max-width: 640px) {
-		.writeup { padding: 32px 24px 34px; font-size: 17px; }
+		.writeup { padding: 32px 20px 34px; font-size: 17px; }
+		.md:first-child :global(> p:first-child) { font-size: 19px; }
 		.facts { padding: 26px 22px 20px; }
 	}
 </style>

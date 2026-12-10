@@ -26,8 +26,17 @@ card links to the event's own site (its `url`).
 
 A project can have its own writeup page instead: set `page: '/<slug>'` on it, write the body as plain markdown in
 `src/lib/content/writeups/<slug>.md`, and add `src/routes/<slug>/+page.svelte` (copy `src/routes/countless/`). The
-header (title, status, stack, links, cover) comes from `projects.ts`; `##` headings become the contents list, and
-`![alt](src "caption")` makes a captioned figure. `/countless` is the first one.
+header (title, status, stack, links, cover) comes from `projects.ts`. In the markdown, ```` ```lang path#L10-L12 ````
+gives a code block with real line numbers that links to those lines on GitHub (at the `ref` the route passes),
+`![alt](src "caption")` makes a captioned figure, and a line that's just `{{name}}` drops in a figure component.
+
+`/countless` is the first one. `scripts/countless-writeup.py` builds its markdown from countless's `docs/writeup.md`,
+copying the writing as is and putting short snippets from the repo after the sentences they show. Its figures
+(`src/lib/components/countless/`) are `waveform` (the RTL test's pins, `src/lib/data/countless-wave.json` from
+`scripts/countless-wave.py`), `fpga-online` and `icey`, the two hardware runs (`src/lib/data/countless-proof.json` from
+`scripts/countless-proof.py`, videos in `static/video/countless-*.mp4`), and `layout`, the GDS renders from the Tiny
+Tapeout action. Figures only carry 1-2 word labels; the words on the page are the writeup's. The datasheet and the `.oas` for Tiny Tapeout's 3D viewer are in
+`static/files/countless/`; `vercel.json` adds the CORS header the viewer needs to load it.
 
 ## Images
 

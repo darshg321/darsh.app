@@ -38,8 +38,6 @@ export interface Project {
 	writeup?: string;
 	/** a page on this site (e.g. '/countless'); the card links here instead of the repo */
 	page?: string;
-	/** credit for a cover that isn't mine */
-	coverCredit?: { text: string; url: string };
 }
 
 export const statusLabel: Record<Status, string> = {
@@ -104,17 +102,20 @@ i brought the board to Off-Script so people could see it up close. it's certifie
 		kind: 'hardware',
 		status: 'ongoing',
 		mask: 'black',
-		cover: '/img/p/countless/die.webp',
-		coverCredit: {
-			text: 'a Tiny Tapeout 4 die, photo by Zeptobars (CC BY 3.0)',
-			url: 'https://commons.wikimedia.org/wiki/File:Mpw4-top-HD.jpg'
-		},
+		cover: '/img/p/countless/tile.webp',
 		photo: true,
 		stack: ['Verilog', 'Tiny Tapeout', 'Python'],
 		page: '/countless',
-		links: [gh('darshg321/countless')],
-		body: `a Tiny Tapeout design that reads handwritten digits. pixels go in a column at a time, and out come its best guess, its second best, and how confident it is.`,
-		gallery: [{ src: '/img/p/countless/die.webp', alt: 'a Tiny Tapeout chip under a microscope' }]
+		links: [
+			gh('darshg321/countless'),
+			{ label: 'datasheet', url: '/files/countless/datasheet.pdf' },
+			{
+				label: '3D layout',
+				url: `https://gds-viewer.tinytapeout.com/?pdk=gf180mcuD&model=${encodeURIComponent('https://www.darsh.app/files/countless/countless.oas')}`
+			}
+		],
+		body: `A chip to read handwritten numbers input as a black-and-white 8x8 image incredibly fast, using a custom model.`,
+		gallery: [{ src: '/img/p/countless/tile.webp', alt: 'the placed cells of the Countless chip layout' }]
 	},
 	{
 		slug: 'dayoneof',

@@ -59,9 +59,17 @@
 				{
 					"label": "github",
 					"url": "https://github.com/darshg321/countless"
+				},
+				{
+					"label": "datasheet",
+					"url": "/files/countless/datasheet.pdf"
+				},
+				{
+					"label": "3D layout",
+					"url": "https://gds-viewer.tinytapeout.com/?pdk=gf180mcuD&model=https%3A%2F%2Fwww.darsh.app%2Ffiles%2Fcountless%2Fcountless.oas"
 				}
 			],
-			"body": "a Tiny Tapeout design that reads handwritten digits. pixels go in a column at a time, and out come its best guess, its second best, and how confident it is."
+			"body": "A chip to read handwritten numbers input as a black-and-white 8x8 image incredibly fast, using a custom model."
 		},
 		{
 			"slug": "dayoneof",
