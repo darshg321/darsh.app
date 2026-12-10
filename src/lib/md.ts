@@ -73,20 +73,15 @@ export function writeup(src: string, repo: string, ref = 'HEAD') {
 				// ![alt](src "caption") becomes a captioned figure
 				return title ? `<figure>${img}<figcaption>${title}</figcaption></figure>` : img;
 			},
-			// ```lang path/to/file#L10-L20 gets the file as a header linking to those lines, and real line numbers
+			// ```lang path/to/file#L10-L20 gets the real line numbers from that file
 			code({ text, lang }) {
 				const [l = '', file = ''] = (lang ?? '').trim().split(/\s+/);
 				const m = file.match(/^(.+?)(?:#L(\d+)(?:-L(\d+))?)?$/);
-				const path = m?.[1] ?? '', from = Number(m?.[2] ?? 1);
+				const from = Number(m?.[2] ?? 1);
 				const body = hljs.getLanguage(l) ? hljs.highlight(text, { language: l }).value : esc(text);
 				const n = text.split('\n').length;
 				const gutter = Array.from({ length: n }, (_, i) => from + i).join('\n');
-				const url = path && repo ? `https://github.com/${repo}/blob/${ref}/${path}${m?.[2] ? `#L${m[2]}${m[3] ? `-L${m[3]}` : ''}` : ''}` : '';
-				const range = m?.[2] ? ` · L${m[2]}${m[3] ? `–${m[3]}` : ''}` : '';
-				const head = path
-					? `<div class="code-head"><span class="code-lang">${esc(l)}</span>${url ? `<a href="${url}" target="_blank" rel="noreferrer">${esc(path)}${range} ↗</a>` : `<span>${esc(path)}</span>`}</div>`
-					: '';
-				return `<div class="code">${head}<div class="code-body"><pre class="gutter" aria-hidden="true">${gutter}</pre><pre><code class="hljs language-${esc(l)}">${body}</code></pre></div></div>\n`;
+				return `<div class="code"><div class="code-body"><pre class="gutter" aria-hidden="true">${gutter}</pre><pre><code class="hljs language-${esc(l)}">${body}</code></pre></div></div>\n`;
 			},
 			paragraph({ tokens }) {
 				const inner = this.parser.parseInline(tokens);

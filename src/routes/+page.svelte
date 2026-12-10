@@ -1,18 +1,24 @@
 <script lang="ts">
 	import ProjectCard from '#lib/components/ProjectCard.svelte';
 	import EventCard from '#lib/components/EventCard.svelte';
-	import { projects, bySlug, repo, repoOf } from '#lib/data/projects.js';
+	import { projects, bySlug, repo } from '#lib/data/projects.js';
 	import { events, eventUrl } from '#lib/data/events.js';
 	import { contact } from '#lib/data/about.js';
 	import { themeFonts } from '#lib/fonts.js';
 
-	const featured = ['icey', 'countless', 'ultisense'].map((s) => bySlug(s)!);
+	const featured = ['icey', 'bing-bang-dream-adventure', 'ultisense'].map((s) => bySlug(s)!);
 	const ran = events.filter((e) => e.kind === 'ran');
 	const recent = [
-		{ slug: 'icey', note: 'an FPGA board, a course, and now a chip', lang: 'Verilog' },
-		{ slug: 'dayoneof', note: 'the site and Slack bot for dayoneof', lang: 'Svelte' },
-		{ slug: 'cs-club-site', note: 'our club, its prizes, and what members build', lang: 'Svelte' }
+		{ slug: 'icey', note: 'an FPGA board, a course, and now a chip', lang: 'Verilog', img: '/img/cut/icey.webp', cut: true },
+		{ slug: 'dayoneof', note: 'the site and Slack bot for dayoneof', lang: 'Svelte', img: '/img/s/dayoneof.webp' },
+		{ slug: 'cs-club-site', note: 'our club, its prizes, and what members build', lang: 'Svelte', img: '/img/s/cs.webp' }
 	];
+	const contacts = [
+		{ icon: 'email', label: 'email', handle: contact.email, url: `mailto:${contact.email}`, mask: 'red' },
+		...contact.links.map((l, i) => ({ icon: l.label, ...l, mask: ['green', 'white', 'blue'][i] }))
+	];
+
+	const countless = bySlug('countless')!;
 	const built = projects.filter((p) => p.kind !== 'software' && p.status === 'built').length;
 
 	// the site over ssh (term/ in this repo); clicking copies the command
@@ -79,37 +85,52 @@
 		<img class="dayo-mark" src="/img/e/dayoneof-wordmark.webp" alt="" />
 	</a>
 
-	<a class="board green bench" href={repoOf('icey')}>
-		<h3 class="silk">on the bench</h3>
-		<p class="big-line">a chip</p>
-		<p>my design for Hack Club's shared GF180 tapeout. next: testing it on Icey before it goes to the fab.</p>
+	<!-- dressed like the FraserHacks 2027 site: its sunset sky, Fredoka and the logo -->
+	<a class="fh27 next" href={eventUrl('fraserhacks')}>
+		<h3>coming up</h3>
+		<p class="big-line">FraserHacks 2027</p>
+		<p>Mississauga's largest high school hackathon is back. hacker interest forms are open now.</p>
+		<img class="fh27-logo" src="/img/e/fh27-logo.webp" alt="" />
 	</a>
 
-	<a class="board purple playing" href={repoOf('bing-bang-dream-adventure')}>
+	<a class="board {countless.mask} playing" href={countless.page}>
 		<h3 class="silk">just finished</h3>
-		<div class="playing-body">
-			<img src="/img/p/bingbang/gameplay.webp" alt="Bing Bang Dream Adventure mid-song" />
-			<div>
-				<p class="song">Bing Bang Dream Adventure</p>
-				<p class="note">a rhythm game played by flicking two Ultisense boards. 2nd at Horizons Polaris</p>
-			</div>
-		</div>
+		<img class="die" src="/img/p/countless/tile.webp" alt="the placed cells of the Countless chip" />
+		<p class="song">Countless</p>
+		<p class="note">a chip that reads handwritten digits off an 8x8 image</p>
 	</a>
 
-	<div class="board blue github">
+	<div class="board green github">
 		<h3 class="silk">recently on github</h3>
 		<ul class="repos">
 			{#each recent as r}
 				{@const p = bySlug(r.slug)!}
-				<li><a href={repo(p)}>{p.title}</a><p>{r.note}</p><span class="lang">{r.lang}</span></li>
+				<li>
+					<img class="thumb" class:cut={r.cut} src={r.img} alt="" loading="lazy" />
+					<div><a href={repo(p)}>{p.title}</a><span class="lang">{r.lang}</span><p>{r.note}</p></div>
+				</li>
 			{/each}
 		</ul>
 	</div>
 
 	<div class="contacts">
-		<a class="board red contact" href="mailto:{contact.email}"><strong>email</strong><span>{contact.email}</span></a>
-		{#each contact.links as l, i}
-			<a class="board {['black', 'purple', 'blue'][i]} contact" href={l.url}><strong>{l.label}</strong><span>{l.handle}</span></a>
+		{#each contacts as c}
+			<a class="board {c.mask} contact" href={c.url}>
+				<span class="pad" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+						{#if c.icon === 'email'}
+							<rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+						{:else if c.icon === 'github'}
+							<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" />
+						{:else if c.icon === 'instagram'}
+							<rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" />
+						{:else}
+							<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" />
+						{/if}
+					</svg>
+				</span>
+				<span class="who"><strong>{c.label}</strong><span>{c.handle}</span></span>
+			</a>
 		{/each}
 	</div>
 </section>
@@ -184,32 +205,58 @@
 	.t-dayoneof.running .big-line { font: 700 40px/1 var(--head); }
 	.dayo-mark { position: absolute; right: 18px; top: 16px; width: 96px; rotate: 5deg; }
 	.live a.running:hover .big-line { text-decoration-color: var(--accent); }
-	.bench { grid-area: b; }
+	.next { grid-area: b; }
 	.playing { grid-area: c; }
 	.github { grid-area: d; }
 	.contacts { grid-area: e; display: grid; grid-template-rows: repeat(4, 1fr); gap: 14px; }
-	.live a.board, .live a.running { text-decoration: none; }
-	.live a.board:hover .big-line, .live a.board:hover .song, .live a.running:hover .big-line { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 5px; }
+	.live a.board, .live a.running, .live a.next { text-decoration: none; }
+	.live a.board:hover .song, .live a.running:hover .big-line { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 5px; }
 	h3.silk { margin-bottom: 12px; }
 	.big-line { font: 800 36px/1.05 var(--mono); margin-bottom: 10px; }
-	.running p:not(.big-line), .bench p:not(.big-line) { max-width: 34ch; font-size: 16px; }
+	.running p:not(.big-line), .next p:not(.big-line) { max-width: 34ch; font-size: 16px; }
 
-	.playing-body { display: flex; gap: 18px; align-items: center; }
-	.playing-body img { width: 120px; aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid rgba(255, 255, 255, 0.8); border-radius: 4px; }
-	.song { font: 700 22px/1.1 var(--mono); margin-bottom: 4px; }
-	.note { font-size: 14px; opacity: 0.85; }
+	/* FraserHacks 2027's own sunset scene: its sky, sea and clouds */
+	.fh27 {
+		position: relative; display: block; overflow: hidden; padding: 22px 26px; color: #fff;
+		font-family: 'Fredoka', var(--body); border-radius: 14px;
+		background: url('/img/e/fh27-scene.webp') center bottom / cover, #b98cf2;
+		border: 2px solid rgba(255, 255, 255, 0.7);
+	}
+	.fh27 h3 {
+		display: inline-block; margin-bottom: 12px; padding: 2px 12px; border-radius: 999px;
+		font: 600 14px 'Fredoka', var(--body); color: #5a4adf; background: rgba(255, 255, 255, 0.88);
+	}
+	.fh27 .big-line { font: 600 38px/1.05 'Fredoka', var(--body); text-shadow: 0 2px 10px rgba(90, 74, 223, 0.5); max-width: 9ch; }
+	.fh27 p:not(.big-line) { max-width: 26ch; text-shadow: 0 1px 6px rgba(90, 74, 223, 0.7); }
+	.fh27-logo { position: absolute; right: -4px; top: 50%; translate: 0 -50%; width: 46%; max-width: 240px; rotate: 4deg; filter: drop-shadow(0 6px 14px rgba(90, 74, 223, 0.35)); }
+	.live a.next:hover .big-line { text-decoration: underline; text-decoration-color: #fff; text-underline-offset: 5px; }
 
-	.repos { list-style: none; display: grid; gap: 10px; }
-	.repos li { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: baseline; }
-	.repos li p { grid-column: 1 / -1; }
-	.repos a { font: 700 16px var(--mono); text-decoration-color: var(--gold); text-underline-offset: 3px; }
+	/* a blue board, so the chip's orange layout stands out against it */
+	.playing h3.silk { margin-bottom: 10px; }
+	.die { width: 100%; aspect-ratio: 1600 / 732; object-fit: cover; border: 3px solid var(--silk); border-radius: 3px; box-shadow: -4px 5px 0 rgba(0, 0, 0, 0.25); margin-bottom: 14px; }
+	.song { font: 800 28px/1.1 var(--mono); margin-bottom: 4px; }
+	.note { font-size: 15px; line-height: 1.35; }
+
+	.repos { list-style: none; display: grid; gap: 14px; }
+	.repos li { display: grid; grid-template-columns: 76px 1fr; column-gap: 14px; align-items: center; }
+	.thumb { width: 76px; height: 54px; object-fit: cover; object-position: top; border: 2px solid var(--silk); border-radius: 3px; box-shadow: -3px 4px 0 rgba(0, 0, 0, 0.3); }
+	.thumb.cut { object-fit: contain; border: 0; box-shadow: none; filter: drop-shadow(-3px 4px 0 rgba(0, 0, 0, 0.3)); }
+	.repos a { font: 700 16px var(--mono); text-decoration-color: var(--gold); text-underline-offset: 3px; margin-right: 10px; }
 	.repos p { font-size: 14px; margin: 2px 0 0; line-height: 1.35; }
 	.lang { font-size: 13px; color: var(--gold); }
 
-	.contact { display: flex; flex-direction: column; justify-content: center; text-decoration: none; padding: 14px 26px 14px 30px; }
+	/* each contact sits on a plated pad, the icon in silkscreen */
+	.contact { display: flex; align-items: center; gap: 14px; text-decoration: none; padding: 14px 22px 14px 26px; }
+	.pad {
+		flex-shrink: 0; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+		border: 3px solid var(--gold); box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.25);
+	}
+	.pad svg { width: 20px; height: 20px; }
+	.who { display: flex; flex-direction: column; min-width: 0; }
 	.contact strong { font: 700 18px var(--mono); }
-	.contact span { font-size: 13px; overflow-wrap: anywhere; opacity: 0.85; }
+	.contact .who span { font-size: 13px; overflow-wrap: anywhere; opacity: 0.85; }
 	.contact:hover strong { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+	.contact:hover .pad { background: color-mix(in srgb, var(--gold) 25%, transparent); }
 
 	.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 	.tally { margin-top: 18px; font-size: 16px; width: fit-content; }
@@ -230,6 +277,7 @@
 		.term-wrap { order: -1; }
 		.term { width: 100%; max-width: 300px; rotate: 0deg; }
 		.live { grid-template-columns: 1fr; grid-template-areas: 'a' 'b' 'c' 'd' 'e'; }
+		.fh27-logo { width: 34%; top: 14px; translate: none; }
 		.repos { grid-template-columns: 1fr; }
 		.row4 { grid-template-columns: 1fr; }
 	}

@@ -9,7 +9,7 @@
 			<video src="/video/countless-icey-session.mp4" poster="/img/p/countless/icey-session-poster.webp" controls playsinline preload="none" width="1014" height="932"></video>
 			<figcaption>terminal session</figcaption>
 		</figure>
-		<img class="icey" src="/img/cut/icey.webp" alt="the Icey board" width="900" height="600" loading="lazy" />
+		<img class="icey" src="/img/cut/icey.webp" alt="the Icey board" width="900" height="852" loading="lazy" />
 	</div>
 
 	<figure class="digits">

@@ -120,30 +120,26 @@
 	/* the opening line reads as a lede */
 	.md:first-child :global(> p:first-child) { font-size: 21px; line-height: 1.5; font-weight: 600; max-width: 60ch; }
 
-	/* short snippets from the repo between sentences: the code, its line numbers, and the file it's from */
+	/* short snippets from the repo between sentences: the code and its line numbers */
 	.md :global(.code) {
-		position: relative; margin: 4px 0 20px; border-radius: 5px; max-width: 78ch;
+		position: relative; margin: 4px 0 20px; border-radius: 10px; max-width: 78ch; overflow: hidden;
 		background: #0d0f12; border: 1.5px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
-	.md :global(.code-head) {
-		display: flex; justify-content: flex-end; gap: 10px; padding: 5px 12px 0;
-		font: 500 11px var(--mono); opacity: 0.6;
-	}
-	.md :global(.code-lang) { display: none; }
-	.md :global(.code-head a) { color: inherit; text-decoration: none; }
-	.md :global(.code-head a:hover) { text-decoration: underline; text-decoration-color: var(--gold); }
-	.md :global(.code:hover .code-head) { opacity: 1; }
 	.md :global(.code-body) { display: grid; grid-template-columns: auto minmax(0, 1fr); }
-	.md :global(.code pre) { margin: 0; padding: 4px 14px 10px; background: none; border-radius: 0; font: 13.5px/1.6 var(--mono); overflow-x: auto; }
+	.md :global(.code pre) { margin: 0; padding: 10px 14px; background: none; border-radius: 0; font: 13.5px/1.6 var(--mono); overflow-x: auto; }
 	.md :global(.code pre code) { font: inherit; background: none; padding: 0; }
-	.md :global(.code .gutter) { overflow: visible; padding-right: 8px; text-align: right; user-select: none; opacity: 0.3; }
-	.md :global(.hljs-keyword), .md :global(.hljs-built_in), .md :global(.hljs-type) { color: #efc419; }
-	.md :global(.hljs-number) { color: #ff9e64; }
-	.md :global(.hljs-string) { color: #46e07c; }
-	.md :global(.hljs-comment) { color: #8a94a6; font-style: italic; }
-	.md :global(.hljs-title), .md :global(.hljs-title.function_) { color: #7cb7ff; }
-	.md :global(.hljs-meta), .md :global(.hljs-attr), .md :global(.hljs-variable) { color: #d6a542; }
-	.md :global(.hljs-literal) { color: #f0645a; }
+	.md :global(.code .gutter) { overflow: visible; padding-right: 8px; text-align: right; user-select: none; color: #6e7681; }
+	/* VS Code Dark+ colours */
+	.md :global(.code code) { color: #d4d4d4; }
+	.md :global(.hljs-keyword), .md :global(.hljs-meta) { color: #c586c0; }
+	.md :global(.hljs-built_in), .md :global(.hljs-type), .md :global(.hljs-title.class_) { color: #4ec9b0; }
+	.md :global(.hljs-literal) { color: #569cd6; }
+	.md :global(.hljs-number) { color: #b5cea8; }
+	.md :global(.hljs-string) { color: #ce9178; }
+	.md :global(.hljs-comment) { color: #6a9955; font-style: italic; }
+	.md :global(.hljs-title), .md :global(.hljs-title.function_) { color: #dcdcaa; }
+	.md :global(.hljs-attr), .md :global(.hljs-variable), .md :global(.hljs-params), .md :global(.hljs-property) { color: #9cdcfe; }
+	.md :global(.hljs-subst) { color: #d4d4d4; }
 	/* placeholders: a paragraph starting with TODO */
 	.writeup :global(p.todo) {
 		position: relative; margin: 14px 0; padding: 12px 16px 12px 70px; border-radius: 4px;
