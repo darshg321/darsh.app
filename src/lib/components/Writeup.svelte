@@ -132,6 +132,8 @@
 	.md :global(figcaption) { text-align: center; font: 500 13px var(--mono); opacity: 0.75; }
 	.md :global(blockquote) { border-left: 3px solid var(--gold); padding-left: 16px; opacity: 0.9; }
 	.md :global(code) { font-size: 15px; }
+	/* written before an update and no longer true: kept, but greyed out */
+	.md :global(.old) { opacity: 0.4; filter: grayscale(1); }
 	/* the opening line reads as a lede */
 	.md:first-child :global(> p:first-child) { font-size: 21px; line-height: 1.5; font-weight: 600; max-width: 60ch; }
 

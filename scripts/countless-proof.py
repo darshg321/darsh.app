@@ -1,29 +1,33 @@
-"""Builds src/lib/data/countless-proof.json from the two hardware runs.
+"""Builds src/lib/data/countless-proof.json from the fpgas.online run.
 
-    python scripts/countless-proof.py <countless-fpga-proof dir> <countless-icey-proof dir> > src/lib/data/countless-proof.json
+    python scripts/countless-proof.py <countless proof dir> > src/lib/data/countless-proof.json
 
-fpgas.online: hw100_raw.txt (what the board returned for the first 100 sklearn digits), exp100.txt (what the
-simulation says it should be) and tgt100.txt (the labels). Icey: results.csv, all 1,797 digits.
+fpgas-online/hw_all_raw.txt: what board 4 returned for all 1797 sklearn digits
+(`R idx uo uio_after8 uio_after9 useg s0..s9`). reference/model_all.txt: the labels and what the model says
+(`idx label rows uo useg uio s0..s9`).
 """
-import csv, json, re, sys
+import json, sys
 
-online, icey = sys.argv[1], sys.argv[2]
+d = sys.argv[1]
 
-def parse(path):
-    out = []
-    for line in open(path):
-        m = re.search(r'best=(\d+) second=(\d+) conf=(\d+)', line)
-        if m: out.append([int(x) for x in m.groups()])
-    return out
+hw = {}
+for line in open(f'{d}/fpgas-online/hw_all_raw.txt'):
+    p = line.split()
+    if p[:1] == ['R']:
+        uo, u9, seg = int(p[2], 16), int(p[4], 16), int(p[5], 16)
+        hw[int(p[1])] = (uo, u9, seg)
 
-hw, exp = parse(f'{online}/hw100_raw.txt'), parse(f'{online}/exp100.txt')
-labels = [int(x) for x in re.findall(r'\d', open(f'{online}/tgt100.txt').read())][:len(hw)]
-assert len(hw) == len(exp) == len(labels) == 100
+model = {}
+for line in open(f'{d}/reference/model_all.txt'):
+    p = line.split()
+    if len(p) >= 6 and p[0].isdigit():
+        model[int(p[0])] = (int(p[1]), int(p[3], 16), int(p[5], 16), int(p[4], 16))
 
+assert len(hw) == len(model) == 1797
 print(json.dumps({
     'online': {
-        # [label, best, second, confidence] as the board returned them
-        'results': [[labels[i]] + hw[i] for i in range(len(hw))],
-        'matchSim': sum(h == e for h, e in zip(hw, exp)),
+        # [label, best, second, confidence] as the board returned them, for the 10 images on camera
+        'results': [[model[i][0], hw[i][0] & 15, hw[i][0] >> 4, hw[i][1] & 15] for i in range(10)],
+        'matchModel': sum(hw[i] == model[i][1:] for i in hw),
     },
 }, separators=(',', ':')))

@@ -14,6 +14,8 @@ We start in weights.py, where for every digit in the dataset, since the numbers 
 THRESHOLD_BLACK = 6
 ```
 
+<div class="old">
+
 This is done to every digit image in the dataset. Now that we have a good black and white matrix, we can figure out how many times a pixel is black (filled), or white (empty). We create an empty 8x8 matrix for each digit, and loop through every image, where if a pixel is filled in it gets 1 added to that position in the matrix.
 
 ```python src/weights.py#L13-L14
@@ -27,6 +29,8 @@ Since we know how many total images there are for each digit, by dividing the co
 CUTOFF_POS = 0.5
 CUTOFF_NEG = 0.05
 ```
+
+</div>
 
 Now, we have a weight for each digit, so we must check the accuracy of our model. In accuracy.py, we take each weight and check through the same scikit-learn dataset (ideally we should use fresh data for more accurate real-world numbers, but this is a very simple model.) We take each image and loop through each pixel, comparing to the weights of each digit. If the weight is +1 and the pixel is filled in, the score for that digit is increased. Similarly, if the weight is -1 and the pixel is empty, the score is increased.
 
@@ -64,6 +68,8 @@ always @(posedge clk) begin  // every clock cycle
 
 Verilog has this neat function that's actually simpler than Python for comparisons, where I can just create a mask, and use `(img & pos)`, where pos is the positive weights, and using a little helper `count()` function, i can quickly get the score of each digit.
 
+<div class="old">
+
 ```verilog src/project.v#L62-L63
 score = $signed({1'b0, count((img & pos) | (~img & neg))}) -
     $signed({1'b0, count((~img & pos) | (img & neg))});
@@ -74,6 +80,8 @@ Unfortunately, finding the highest score and second highest score is still annoy
 ```verilog src/project.v#L80
 reg signed [7:0] best, second;
 ```
+
+</div>
 
 Other than that though, it's about the same as any other programming language with a high that gets continually updated in a for loop.
 
@@ -90,11 +98,15 @@ Since a digit can be 0-9, it requires 4 bits, and with 8 dedicated outputs, 4 ar
 assign uo_out[7:0]  = {second_dig, best_dig};
 ```
 
+<div class="old">
+
 The 8 bi-directional pins are also used to output confidence, which is highest score - second highest score.
 
 ```verilog src/project.v#L104
 assign uio_out[7:0] = best - second;
 ```
+
+</div>
 
 ## Simulation
 
@@ -110,7 +122,29 @@ assign uio_out[7:0] = best - second;
 
 {{layout}}
 
+<div class="old">
+
 ## Next steps
 
 There are quite a lot of optimizations that could have been made to the chip, such as apparently a certain Verilog trick exists to halve the amount of space used, and by adding a constant to scores I can get rid of the signed/unsigned scuff. I'm sure I could also improve the accuracy of the model itself with some constant additions, but overall, I'm pretty happy with this project. I can't wait to get the chip!
+
+</div>
+
+## Update 12/10/26
+
+So I got lied to for the deadline, and ended up having another day, so I spent a long time adding the optimizations I put in next steps.
+
+### Weights
+
+In Python, using my adder system, I swapped to scikit-learn's LogisticRegression, which brought my accuracy up to 88% with weights.
+
+### New pinout
+
+I then moved onto Verilog optimizations. The first thing I did, was cap confidence output at 15, which is fine because realistically there's not really any scenario where the difference between the first and second digit's score is over 15. This allowed me express confidence in only 4 bits, which consequently gave me more bits of bidirectional pins to use. The first thing I added with my newly-aquired bits was a VALID bit, which allows anything using the chip to actually know which result is valid without precisely timing the start of the chip, since while rows are getting loaded in for each image, there's only one "frame" per 8 "frames" which have a full 8x8 digit image loaded, and so has valid scoring. Next, I got space for a start bit, which similarly makes the chip easier to use by just telling the chip to treat the row as the first one. I also created a debug mode for the chip, which simply lets me check the score of each digit when running an image. Lastly, I added a 7-seg display mode, after realizing since the TinyTapeout carrier boards have one, it's the perfect use case for a demo.
+
+### Efficiencies
+
+The signed wackiness I was talking about earlier in the writeup was fixed by simply adding 64 to scores, which meant it was never negative, and so I could stop adding extra bits everywhere for a sign. I also used the constant optimization trick. My previous statement to get the scores using the image and weights was to give +1 for similaries in positive and negative, and -1 for differences. This works out to, however, the same as 2 * similarities + differences + (positive weights + negative weights). The second half of this statement is a constant, and so gets reduced, halving the amount of adders I need.
+
+Overall, lots of changes that hopefully pay off in the real chip!
 
