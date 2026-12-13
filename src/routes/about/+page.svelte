@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { roles, frc, awards, offline, contact } from '#lib/data/about.js';
 	import { md } from '#lib/md.js';
 	import { bySlug } from '#lib/data/projects.js';
@@ -6,15 +7,12 @@
 	const mushu = bySlug('mushu')!;
 </script>
 
-<svelte:head>
-	<title>about · darsh.app</title>
-	<meta name="description" content="about darsh: what i do, FRC 1325, awards and the rest." />
-</svelte:head>
+<Seo title="about Darsh Gupta · darsh.app" description="about Darsh Gupta: what i do, FRC 1325, awards and the rest." />
 
 <section class="intro">
 	<div class="cast photo-wrap">
 		<figure class="board white photo">
-			<img src="/img/me/camera.webp" alt="me holding a Nikon camera up to my face, in front of a graffiti wall" />
+			<img src="/img/me/camera.webp" alt="Darsh Gupta behind a Nikon camera, in front of a graffiti wall" />
 			<figcaption class="silk">me, behind the camera</figcaption>
 		</figure>
 	</div>

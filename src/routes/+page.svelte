@@ -5,6 +5,8 @@
 	import { events, eventUrl } from '#lib/data/events.js';
 	import { contact } from '#lib/data/about.js';
 	import { themeFonts } from '#lib/fonts.js';
+	import Seo from '#lib/components/Seo.svelte';
+	import { SITE, NAME, PHOTO, sameAs, jsonLd } from '#lib/seo.js';
 
 	const featured = ['icey', 'bing-bang-dream-adventure', 'ultisense'].map((s) => bySlug(s)!);
 	const ran = events.filter((e) => e.kind === 'ran');
@@ -33,11 +35,51 @@
 		}
 		setTimeout(() => (note = ''), 3500);
 	}
+
+	// who this site is about, so Google can tie "Darsh Gupta" to this page and the profiles in sameAs
+	const ld = jsonLd({
+		'@context': 'https://schema.org',
+		'@graph': [
+			{
+				'@type': 'WebSite',
+				'@id': `${SITE}/#website`,
+				url: `${SITE}/`,
+				name: NAME,
+				alternateName: ['darsh.app', 'darsh'],
+				publisher: { '@id': `${SITE}/#me` }
+			},
+			{
+				'@type': 'ProfilePage',
+				'@id': `${SITE}/#page`,
+				url: `${SITE}/`,
+				name: `${NAME} · darsh.app`,
+				isPartOf: { '@id': `${SITE}/#website` },
+				mainEntity: { '@id': `${SITE}/#me` }
+			},
+			{
+				'@type': 'Person',
+				'@id': `${SITE}/#me`,
+				name: NAME,
+				alternateName: 'darsh',
+				url: `${SITE}/`,
+				image: SITE + PHOTO,
+				description: 'Grade 12 student in Mississauga, Ontario who builds circuit boards, robots, drones and an FPGA chip.',
+				address: { '@type': 'PostalAddress', addressLocality: 'Mississauga', addressRegion: 'ON', addressCountry: 'CA' },
+				affiliation: { '@type': 'HighSchool', name: 'John Fraser Secondary School' },
+				knowsAbout: ['PCB design', 'KiCad', 'FPGA', 'Verilog', 'robotics', 'drones', 'embedded systems'],
+				sameAs
+			}
+		]
+	});
 </script>
 
+<Seo
+	title="{NAME}: circuit boards, robots and drones · darsh.app"
+	description="{NAME} is a grade 12 student in Mississauga, Ontario who builds circuit boards, robots, drones and an FPGA chip, and runs FraserHacks and Dayoneof."
+/>
+
 <svelte:head>
-	<title>darsh.app</title>
-	<meta name="description" content="darsh: a high school student in Mississauga who builds circuit boards, robots and drones, and runs FraserHacks and Dayoneof." />
+	{@html ld}
 	<link rel="stylesheet" href={themeFonts} />
 </svelte:head>
 
@@ -45,7 +87,7 @@
 	<div>
 		<h1 class="big">hiya!</h1>
 		<p class="on-sky">
-			i'm darsh, a grade 12 student in Mississauga, Ontario, and i make hardware: circuit boards, robots, drones and
+			i'm Darsh Gupta, a grade 12 student in Mississauga, Ontario, and i make hardware: circuit boards, robots, drones and
 			the occasional thing that lights up.
 		</p>
 		<p class="on-sky">

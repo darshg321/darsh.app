@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import EventCard from '#lib/components/EventCard.svelte';
 	import { events, otherEvents } from '#lib/data/events.js';
 	import { themeFonts } from '#lib/fonts.js';
@@ -7,9 +8,9 @@
 	const went = events.filter((e) => e.kind === 'went');
 </script>
 
+<Seo title="events · Darsh Gupta" description="the events i run (FraserHacks, Dayoneof, Off-Script, CS Club) and the ones i've been to (Undercity, Fallout, Outpost, Polaris, Supercon)." />
+
 <svelte:head>
-	<title>events · darsh.app</title>
-	<meta name="description" content="the events i run (FraserHacks, Dayoneof, Off-Script, CS Club) and the ones i've been to (Undercity, Fallout, Outpost, Polaris, Supercon)." />
 	<link rel="stylesheet" href={themeFonts} />
 </svelte:head>
 

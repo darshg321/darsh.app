@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import ProjectCard from '#lib/components/ProjectCard.svelte';
 	import { projects, bench, early, type Project } from '#lib/data/projects.js';
 
@@ -16,10 +17,8 @@
 	const count = (f: (typeof filters)[number]) => projects.filter(f.test).length;
 </script>
 
-<svelte:head>
-	<title>projects · darsh.app</title>
-	<meta name="description" content="everything i've built: circuit boards, drones, robots, games, apps and the sites for the events i run." />
-</svelte:head>
+<Seo title="projects · Darsh Gupta" description="everything i've built: circuit boards, drones, robots, games, apps and the sites for the events i run." />
+
 
 <h1 class="page-title">things i've made</h1>
 <p class="on-sky intro">

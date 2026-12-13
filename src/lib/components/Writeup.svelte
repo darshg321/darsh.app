@@ -16,10 +16,11 @@
 </script>
 
 <svelte:head>
-	<title>{p.title} · darsh.app</title>
+	<title>{p.title} · Darsh Gupta</title>
 	<meta name="description" content={p.tagline} />
 	<meta property="og:type" content="article" />
-	<meta property="og:site_name" content="darsh.app" />
+	<meta property="og:site_name" content="Darsh Gupta" />
+	<meta name="author" content="Darsh Gupta" />
 	<meta property="og:title" content={p.title} />
 	<meta property="og:description" content={p.tagline} />
 	{#if p.page}<meta property="og:url" content="https://www.darsh.app{p.page}" />{/if}

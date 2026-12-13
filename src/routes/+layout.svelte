@@ -5,6 +5,7 @@
 	import { onMount } from 'svelte';
 	import { inject } from '@vercel/analytics';
 	import { injectSpeedInsights } from '@vercel/speed-insights';
+	import { SITE } from '#lib/seo.js';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -25,6 +26,10 @@
 		href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href);
 
 </script>
+
+<svelte:head>
+	<link rel="canonical" href={SITE + page.url.pathname} />
+</svelte:head>
 
 <div class="page">
 	<header class="top">
