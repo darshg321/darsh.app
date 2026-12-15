@@ -4,5 +4,9 @@
 			"source": "/files/(.*)",
 			"headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
 		}
+	],
+	"redirects": [
+		{ "source": "/blog/:path*", "destination": "/projects", "permanent": true },
+		{ "source": "/now", "destination": "/", "permanent": true }
 	]
 }
